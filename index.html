@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="converter-panel" aria-labelledby="app-title">
+            <div class="heading-row">
+                <div>
+                    <p class="eyebrow">Live exchange tool</p>
+                    <h1 id="app-title">Currency Converter</h1>
+                </div>
+                <div class="badge" id="rate-status">Ready</div>
+            </div>
+
+            <form class="converter-form" id="converter-form">
+                <label class="field-group" for="amount">
+                    <span>Amount</span>
+                    <input type="number" id="amount" min="0" step="0.01" value="1" inputmode="decimal">
+                </label>
+
+                <div class="currency-grid">
+                    <label class="field-group" for="from-currency">
+                        <span>From</span>
+                        <select id="from-currency"></select>
+                    </label>
+
+                    <button class="swap-button" type="button" id="swap-button" aria-label="Swap currencies" title="Swap currencies">
+                        &#8646;
+                    </button>
+
+                    <label class="field-group" for="to-currency">
+                        <span>To</span>
+                        <select id="to-currency"></select>
+                    </label>
+                </div>
+
+                <button class="convert-button" type="submit">Convert</button>
+            </form>
+
+            <section class="result-box" aria-live="polite">
+                <p class="result-label">Converted amount</p>
+                <p class="result-value" id="result-value">1.00 USD = 83.47 INR</p>
+                <p class="rate-line" id="rate-line">1 USD = 83.47 INR</p>
+            </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
